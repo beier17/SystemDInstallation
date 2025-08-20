@@ -1,0 +1,15 @@
+[Unit]
+Description=NovaPlus Python Workers
+After=network.target mariadb.service
+
+[Service]
+User=novaplus
+Group=novaplus
+WorkingDirectory=/opt/novaplus
+ExecStart=/opt/novaplus/.venv/bin/python /opt/novaplus/run_all.py
+Restart=always
+RestartSec=5
+EnvironmentFile=-/etc/novaplus/novaplus.env
+
+[Install]
+WantedBy=multi-user.target

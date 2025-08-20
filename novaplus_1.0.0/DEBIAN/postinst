@@ -1,0 +1,32 @@
+#!/bin/bash
+set -e
+
+# Create novaplus user/group if missing
+if ! id -u novaplus >/dev/null 2>&1; then
+    adduser --system --group --home /opt/novaplus --no-create-home novaplus
+fi
+
+# Ensure env file exists
+[ -f /etc/novaplus/novaplus.env ] || touch /etc/novaplus/novaplus.env
+
+# Create venv and install Python deps
+if [ ! -d /opt/novaplus/.venv ]; then
+    python3 -m venv /opt/novaplus/.venv
+fi
+/opt/novaplus/.venv/bin/pip install --upgrade pip wheel setuptools
+if [ -f /opt/novaplus/requirements.txt ]; then
+    /opt/novaplus/.venv/bin/pip install -r /opt/novaplus/requirements.txt
+fi
+
+# Permissions
+chown -R novaplus:novaplus /opt/novaplus || true
+chmod +x /opt/novaplus/run_all.py
+
+# Reload systemd and enable services
+systemctl daemon-reload
+systemctl enable novaplus-python.service || true
+systemctl enable novaplus-laravel.service || true
+systemctl restart novaplus-python.service || true
+systemctl restart novaplus-laravel.service || true
+
+echo "NovaPlus installed. Python and Laravel services enabled."

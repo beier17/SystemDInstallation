@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+  systemctl disable novaplus-python.service 2>/dev/null || true
+  systemctl disable novaplus-laravel.service 2>/dev/null || true
+  systemctl daemon-reload
+fi
+if [ "$1" = "purge" ]; then
+  deluser --system novaplus 2>/dev/null || true
+  delgroup novaplus 2>/dev/null || true
+fi
+exit 0

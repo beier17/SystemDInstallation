@@ -1,0 +1,8 @@
+flask
+flask-cors
+requests
+simpleeval
+mysql-connector-python
+PyMySQL
+pymodbus
+paho-mqtt

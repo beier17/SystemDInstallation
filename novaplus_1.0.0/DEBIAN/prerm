@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+for svc in \
+    novaplus-laravel.service \
+    novaplus-calc_processor.service \
+    novaplus-cloud_logger.service \
+    novaplus-data_logger.service \
+    novaplus-modbus_reader.service \
+    novaplus-mqtt_publisher.service \
+    novaplus-mqtt_republisher.service
+do
+    systemctl stop "$svc" 2>/dev/null || true
+    systemctl disable "$svc" 2>/dev/null || true
+done
+
+exit 0

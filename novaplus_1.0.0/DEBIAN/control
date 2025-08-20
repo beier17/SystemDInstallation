@@ -1,0 +1,8 @@
+Package: novaplus
+Version: 1.0.0
+Section: base
+Priority: optional
+Architecture: amd64
+Depends: php, php-cli, php-mbstring, php-xml, composer, unzip, python3, python3-venv, python3-pip
+Maintainer: You <you@example.com>
+Description: NovaPlus system: Python workers + Laravel backend
